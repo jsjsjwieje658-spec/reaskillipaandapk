@@ -1,0 +1,66 @@
+NOTICE
+======
+
+Copyright (c) 2026 xiaotianya14. All rights reserved except as expressly granted below.
+
+## 1. 代码与文档：MIT
+
+除下文“不授权范围”列出的材料外，本仓库的**脚本代码（`scripts/`）、文档（`SKILL.md`、`references/`、`docs/`）**按 MIT License 授权（见 `LICENSE`）。
+
+复制、修改、分发或再发布代码/文档时，必须保留版权声明与 MIT 许可声明。
+
+## 2. 视觉素材：不授权（保留所有权利）
+
+以下文件**不属于 MIT 授权范围**，版权归作者所有，仅用于本仓库展示：
+
+- `assets/avatar-*.svg`（圆形头像）
+- `assets/banner-*-v3.webp`（横幅，明暗两版）
+- `assets/icon-512.png`（应用图标）
+- `assets/social-1280x640.png`（社交分享图）
+- `assets/badges/*`（仓库徽章样式）
+
+**这些素材不授权商业使用、不授权再分发、不授权修改后以你的名义发布**；引用或转载本仓库时，不得单独取用上述素材。
+These visual assets are NOT covered by the MIT License: no commercial use, no redistribution, no relicensing or modification-and-republication. They may only appear as part of an unmodified reference to this repository.
+
+## 3. 不公开的私有材料
+
+本地私有包的内容（游戏功能修改、过程记录、脱敏信息、演示 smali 等）**仅本地使用，不对外发布、不授权**；
+本仓库公开分支不包含这些材料。
+
+## 4. 第三方
+
+第三方工具、SDK、商标、方法灵感（如社区同类 skill 的流程设计）归各自权利人，本项目不代其授权；
+引用时只描述思路，不搬运其源码与素材。使用第三方工具须遵守其许可证。
+
+## 5. 免责
+
+本仓库仅用于**自己拥有或已获授权**应用的安全研究。使用者自行确认授权与当地法律要求；
+因误用造成的任何损失或责任由使用者自行承担。
+
+## 6. 第三方方法参考（MIT）
+
+完整版权与 MIT 许可文本见 [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) §1。
+
+## 7. 其他第三方许可
+
+Apache 2.0、社区项目与外部工具说明见 [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) §2。
+
+## 8. 发布候选与权属核查
+
+本材料为发布候选。MIT 授予接收者的权利不附加审批条件。
+
+本次许可选择不等于已对所有随附或链接材料完成现实权属核查。
+如认为本项目内容侵犯了你的权益，请通过
+[GitHub Issues](https://github.com/xiaotianya14/apk-reverse-skill/issues)
+或邮箱 xiaotianya14@gmail.com 联系作者；核实后会删除或调整相关内容。
+
+## 9. 第三方内容红线（维护者须知）
+
+不要复制或粘贴以下来源的代码、文本、图片进本仓库：
+
+- **CC BY-NC-ND**：禁止商用与演绎，和 MIT 不兼容；
+- **没有 LICENSE**：默认“保留所有权利”，复制即可能侵权；
+- **AGPL**：强 copyleft，网络使用也可能要求公开源码，会“传染”整个项目；
+- 其他 GPL / 闭源 / 来源不明内容同理。
+
+只参考思路，并用自己语言重写；确需使用，先确认许可并保留声明。
