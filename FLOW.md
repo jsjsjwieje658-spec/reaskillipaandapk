@@ -15,18 +15,8 @@ G. REPORT ◀── F. VERIFY ◀── G. REBUILD+SIGN ◀── H. PATCH ◀�
 
 ---
 
-## Step A — Authorization gate (skip = refuse)
 
-**Do:** confirm the target is the user's own app, an explicit lab target
-(OWASP UnCrackable/CTF), or an engagement in writing. Record
-`sha256sum target.*` of the original; never overwrite it.
-
-| If | Fix |
-|---|---|
-| Ownership/permission unclear | Ask the user (`ask_user`). No answer → stop. |
-| User wants to redistribute a patched commercial app | Out of scope — say no, offer analysis-only. |
-
-## Step B — Triage & classify
+## Step A — Triage & classify
 
 **Do:**
 ```bash
@@ -44,7 +34,7 @@ ipsw macho info Payload/App.app/App | grep -i crypt     # cryptid 0|1
 | `cryptid 1` (FairPlay) | Must decrypt first → `anatoly505/scripts/decrypt-helper.sh` (ipadecrypt→bagbak→frida-ios-dump) — see `references/ios-patching.md` §2 |
 | Fat Mach-O / universal | `lipo -thin arm64` or `ipsw macho thin` before analysis |
 
-## Step C — Extract / decompile (both views)
+## Step B — Extract / decompile (both views)
 
 **Do — APK:**
 ```bash
@@ -74,7 +64,7 @@ apksigner verify --verbose work/b-signed.apk
 | Baseline already broken | **STOP** — fix pipeline first; never edit on a broken baseline (else crashes are unattributable) |
 | ipsw/class-dump missing | `bash scripts/check-deps.sh --install` |
 
-## Step D — Understand structure
+## Step C — Understand structure
 
 **Do:** write `STRUCTURE.md` (evidence: file:line everywhere).
 - APK: manifest (launcher activity, exported components, deep links,
@@ -88,7 +78,7 @@ apksigner verify --verbose work/b-signed.apk
 | Obfuscated `a.smali` everywhere | Locate real package: `grep -rl "com/your/pkg" smali*/ \| head`, map from jadx output |
 | Swift symbols mangled | Use property/protocol names as anchors (`anatoly505/scripts/restore-symbols.sh` before deep RE) |
 
-## Step E — Locate the exact code (the 6-rung ladder)
+## Step D — Locate the exact code (the 6-rung ladder)
 
 **Do** (details `references/locate-code.md`): string anchor → semantic
 names → call-flow trace → native `.so`/Mach-O (r2/Ghidra) → Frida hook
@@ -102,7 +92,7 @@ current logic → planned change → risk*.
 | Logic is native | `grep -rn "native " jadx/` → hook JNI bridge with Frida → confirm before patching |
 | Two failures same shape | **Two-strike rule** (`upstream/apk-reverse/routing.md`): your model of the code is wrong — re-read, don't retry variants |
 
-## Step F — Apply the patch (one logical change per cycle)
+## Step E — Apply the patch (one logical change per cycle)
 
 **Do — APK (smali):** edit `work/src/smali/...` only — NEVER jadx output.
 ```smali
@@ -124,7 +114,7 @@ length** (ARM64: `MOV W0,#1=20 00 80 52`, `RET=C0 03 5F D6`,
 | Hex patch crashes at load | Patched VA not file offset, or wrong slice → recompute (`ipsw macho info` fileoff), patch executed arm64 slice |
 | String replacement breaks dex | Preserve `string_ids` ordering — use `patch_smali.py`/`dexpatch`, never raw byte-edit strings in-place |
 
-## Step G — Rebuild & sign
+## Step F — Rebuild & sign
 
 **APK (order is law: build → align → sign → verify):**
 ```bash
@@ -156,7 +146,7 @@ codesign --verify --deep --strict work/ipa/Payload/App.app
 | Jailbreak: `Library Validation` crash | dylib signed by different team → re-sign dylib with same identity |
 | Signed OK but every request rejected | client derives request-signing key from its **original** cert → see `upstream/relay-kit/mobile-app-reverse` (this is a server-bound case — report honestly) |
 
-## Step H — Verify it actually works (never claim success from "installed")
+## Step G — Verify it actually works (never claim success from "installed")
 
 ```bash
 # 1 signature     → apksigner verify / codesign --verify --deep --strict
@@ -190,7 +180,7 @@ Any failure → back to the matching step (table below), rebuild, re-verify
    state the limit with evidence.
 3. Hardware-backed attestation / TEE keys → not cloneable.
 
-## Step I — Deliver (Vietnamese report)
+## Step H — Deliver (Vietnamese report)
 
 ```
 ✅ REA hoàn tất: <tên app> (<ipa/apk>)
