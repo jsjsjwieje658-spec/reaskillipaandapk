@@ -19,7 +19,7 @@ modules/
     ├── morluto/              (3 files,  MIT)       ← REA MCP targets/CLI/contracts
     ├── ptn1411/              (14 files, attribution) ← policy + Android patterns + binary-patcher (apply_patch.py)
     ├── r00tedbrain/          (6 files,  MIT)       ← static/dynamic/android/ios RE refs
-    ├── rea-skill/            (6 files,  MIT)       ← REA core skills (mobile recovery…)
+    ├── rea-skill/            (4 files,  MIT)       ← REA core skills (mobile recovery…)
     ├── relay-kit/            (13 files, attribution) ← mobile-app-reverse (APK/IPA → API replication)
     └── reverse-skill/        (127 files, MIT)      ← mobile-reverse (ios guide), radare2/ghidra/ida, field-journal cases
 ```
@@ -31,7 +31,7 @@ acting".
 
 | REA phase | Load module | Why / what's inside |
 |---|---|---|
-| **0** Authorization | `upstream/ptn1411/MASTER_POLICY.md` · `upstream/rea-skill/rea-owner-authorization.SKILL.md` · `rea-personal-use-authorization.SKILL.md` | 3-tier authorization rules; persistent first-party owner authorization so legitimate personal/lab work is never falsely refused |
+
 | **1** Triage | `upstream/ptn1411/binary-identifier.SKILL.md` · `upstream/anatoly505/initial-probe.md` · `upstream/anatoly505/decryption-workflow.md` | Identify PE/ELF/Mach-O/APK/DEX vs fat-binary pitfalls; 5-pass probe (symbols/strings/libs/entitlements/Mach-O facts); FairPlay decrypt runbook (ipadecrypt/bagbak/frida-ios-dump/Clutch) + dyld shared cache extraction |
 | **2** Extract | `upstream/anatoly505/class-dump-usage.md` · `upstream/incogbyte/setup-guide.md` · `upstream/r00tedbrain/android-re.md` §jadx/apktool | Full `ipsw class-dump` reference; deps setup; apktool/jadx decode mechanics incl. multidex & frameworks |
 | **3** Structure | `upstream/anatoly505/macho-internals.md` · `ios-app-lifecycle.md` · `upstream/r00tedbrain/android-re.md` §ADB/obfuscation | Load commands, `LC_ENCRYPTION_INFO`, code signature layout; app lifecycle; ProGuard/R8 mapping, manifest/component anatomy |

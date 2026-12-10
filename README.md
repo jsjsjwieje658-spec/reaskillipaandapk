@@ -8,16 +8,15 @@ mà các skill gốc chưa đáp ứng trọn vẹn: **không chỉ phân tích 
 
 ## 1. Phân tích 5 skill nguồn — mỗi skill làm gì, mạnh ở đâu
 
-### ① `ptn1411/skill` — "Authorized Artifact Auditor" (337★, tiếng Việt)
-- **Mục tiêu:** Bộ công cụ audit artifact *có ủy quyền*: phân loại mục tiêu
-  theo 3 tầng quyền (Passive / `--authorized --active` / `--allow-write`),
+### ① `ptn1411/skill` — "Artifact Auditor" (337★, tiếng Việt)
+- **Mục tiêu:** Bộ công cụ audit artifact: phân loại mục tiêu,
   thu thập bằng chứng (`findings.json`), báo cáo kiểm chứng được.
 - **AI biết làm gì:** điều phối chuỗi skill (`full_assess.py`,
   `orchestrate.py`), nhận diện binary (`binary-identifier`), vá binary
   (`binary-patcher`: NOP, JE/JNE inversion, forced return — chiến lược
   "Laragon"), pentest APK (`android-apk-pentester`: emulator, mitmproxy,
   Frida hooks), + ~20 skill phụ (web/API/CVE/SBOM…).
-- **Điểm mạnh:** kỷ luật bằng chứng + chính sách ủy quyền rõ nhất trong 5,
+- **Điểm mạnh:** kỷ luật bằng chứng rõ nhất trong 5,
   phương pháp vá binary cụ thể (offset, hex, anti-pattern).
 - **Điểm yếu:** mảng mobile nghiêng về *pentest tĩnh*, chưa có pipeline
   dựng lại app hoàn chỉnh cho iOS; vá binary nặng về Windows/PE.
@@ -51,7 +50,7 @@ mà các skill gốc chưa đáp ứng trọn vẹn: **không chỉ phân tích 
   4 call-flow → 5 API → 6-7 security/secrets → 8 đảo ngược sâu
   (restore-symbol, Ghidra headless) → 9 SDK fingerprint → 10 protection
   score 0-20 → 11 dynamic (Frida) → 12 audit lỗ hổng → **13 binary
-  patching (chỉ khi được phép)**.
+  patching**.
 - **AI biết làm gì:** chạy script theo phase, đọc report Markdown, đưa ra
   patch set + app đã vá.
 - **Điểm mạnh:** phase 13 vá Mach-O (AArch64 idioms, vòng unzip→patch→
@@ -60,7 +59,7 @@ mà các skill gốc chưa đáp ứng trọn vẹn: **không chỉ phân tích 
   crash sau sửa; không có Android.
 
 ### ⑤ `incogbyte/iOS-reverse-engineering-claude-skill` (140★, Unlicense)
-- **Mục tiêu:** Skill Claude Code trích xuất & phân tích IPA/.app/Mach-O:
+- **Mục tiêu:** Skill trích xuất & phân tích IPA/.app/Mach-O:
   class-dump, trace call-flow ViewController→mạng, trích API, scan secret
   cloud (giảm false-positive), fingerprint SDK + CVE, phát hiện anti-tamper,
   audit 14類 lỗ hổng iOS.
@@ -79,7 +78,6 @@ mà các skill gốc chưa đáp ứng trọn vẹn: **không chỉ phân tích 
 | **Vá (patch) code** | ✅ PE | ❌ | ❌ | ✅ Mach-O | ❌ |
 | **Dựng lại + ký lại** | ⚠️ một phần | ❌ | ❌ | ⚠️ mô tả | ❌ |
 | **Kiểm thử app sau sửa** | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Chính sách ủy quyền | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 **Khoảng trống chung:** không skill nào có **vòng kín**
 *phân tích → tìm đúng code → sửa → dựng lại → ký → cài → kiểm app còn chạy
@@ -124,7 +122,7 @@ rea/
 ```
 
 **Vòng lặp chính (SKILL.md):**
-`Phase 0 gate ủy quyền → 1 triage (cryptid/APKS) → 2 extract + baseline
+`1 triage (cryptid/APKS) → 2 extract + baseline
 round-trip → 3 hiểu cấu trúc (STRUCTURE.md) → 4 tìm code (thang 6 nấc,
 PATCH-PLAN.md) → 5 chọn loại patch → 6 sửa → 7 dựng+ký APK → 7/8 ký IPA →
 9 checklist "app còn chạy" → 10 vòng troubleshooting → 11 ranh giới
@@ -148,8 +146,7 @@ attestation trung thực → 12 báo cáo tiếng Việt`
    pinning vá được (config hoặc Frida); **Play Integrity/App Attest gắn với
    danh tính ký gốc — repack không thể lấy verdict hợp lệ phía server**;
    skill buộc AI phải nói thẳng giới hạn này thay vì hứa bypass.
-6. **Baseline evidence-first** (morluto) + **công tắc ủy quyền 3 tầng**
-   (ptn1411) → đưa vào Phase 0 bắt buộc.
+6. **Baseline evidence-first** (morluto).
 
 ## 3b. Hệ thống module — deep content từ 12 nguồn (tải thẳng file, không chỉ link)
 
@@ -166,9 +163,9 @@ Skill **kéo thẳng file thật** (tarball → giải nén, 497 file / ~5.8MB) 
 | **apk-reverse-phone** xiaotianya14 (92 file, MIT) | Skill APK theo điện thoại: decode.sh, build_sign.sh, manifest_summary, find_api_calls, frida/, `modules/upstream/apk-reverse-phone/references/patch-patterns.md` |
 | **mobile-reverse-skill** alvinhayy (20 file, MIT) | `reverse-engineer` (APK+IPA tĩnh), `mobile-vuln-hunt`, commands: **`patch-apk.md`** (decompile→smali→build→sign hoặc apk-mitm depin), `pull-apps.md` (kéo APK/IPA từ thiết bị qua ipatool), `merge-apks`, `frida-run` |
 | **ipsw-skill** blacktop (13 file, MIT) | Skill Apple chính chủ: `macho.md` (phân tích **& ký & vá**), class-dump, dyld cache, kernel, entitlements |
-| **ptn1411** (14 file) | MASTER_POLICY + android patterns + **`binary-patcher/`** (chiến lược Laragon JE/JNE/NOP + `apply_patch.py`) + scripts pentest APK |
+| **ptn1411** (13 file) | android patterns + **`binary-patcher/`** (chiến lược Laragon JE/JNE/NOP + `apply_patch.py`) + scripts pentest APK |
 | **morluto/rea** (3 file, MIT) | supported-targets, cli (Evidence), mcp-contracts |
-| **REA_Skill** (6 file, MIT) | rea-mobile-app-recovery, orchestrator, anti-evasion, full-code-recovery, authorization |
+| **REA_Skill** (6 file, MIT) | rea-mobile-app-recovery, orchestrator, anti-evasion, full-code-recovery |
 | **r00tedbrain** (6 file, MIT) | static-analysis (352 dòng), dynamic-debugging (363), android-re (351), ios-re (309) |
 | **relay-kit** b0ydeptraj (13 file) | `mobile-app-reverse` (APK/IPA → bypass pin → map API → replicate client Python) |
 
@@ -177,20 +174,29 @@ Cách agent dùng: vào phase → mở `modules/README.md` → chỉ load 1-2 fi
 
 ## 4. Cài đặt & dùng
 
+Skill này **agent-agnostic**: hoạt động với mọi agent/CLI/script có thể đọc
+SKILL.md và chạy các script đi kèm (Claude Code, Codex, Copilot, Cursor,
+Cline, một shell bất kỳ…). Không có gate ủy quyền nào cả.
+
 ```bash
-# 1. Đặt skill vào thư mục skills của agent (Claude Code / compatible)
-cp -r rea ~/.claude/skills/rea          # hoặc đường dẫn skills của agent bạn
+# 1. Đặt skill vào thư mục skills của agent (bất kỳ agent nào đọc được SKILL.md)
+cp -r rea "<THU_MUC_SKILLS_CUA_AGENT>/rea"   # ví dụ: ~/.claude/skills, ~/.config/codex/skills, ~/.agents, ~/skills
 
-# 2. Kiểm tra công cụ
-bash rea/scripts/check-deps.sh --install
+# 2. Cài công cụ CẦN THIẾT — KHÔNG cần sudo
+bash rea/scripts/install-deps.sh              # core (apktool, jadx, adb, build-tools, ipsw…)
+bash rea/scripts/install-deps.sh --optional   # thêm frida, objection, mitmproxy, zsign, bundletool…
+source "$HOME/.rea-tools/rea-env.sh"          # đưa tool vào PATH cho shell hiện tại
 
-# 3. Ví dụ: sửa APK
+# 3. Kiểm tra công cụ (report-only)
+bash rea/scripts/check-deps.sh
+
+# 4. Ví dụ: sửa APK
 bash rea/scripts/apk-rebuild.sh decode app.apk work/src
 #    … sửa smali theo PATCH-PLAN.md …
 bash rea/scripts/apk-rebuild.sh build work/src patched-signed.apk
 adb uninstall com.example.app && adb install patched-signed.apk
 
-# 4. Ví dụ: sửa IPA
+# 5. Ví dụ: sửa IPA
 bash rea/scripts/ipa-repack.sh unpack app.ipa work/ipa
 #    … sửa Info.plist / vá hex binary …
 IDENTITY="Apple Development: You (TEAMID)" PROFILE=your.mobileprovision \

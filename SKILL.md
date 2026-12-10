@@ -1,7 +1,6 @@
 ---
 name: rea
-description: Unified Reverse Engineering & Authorized Modification skill for Android APK/XAPK/APKS and iOS IPA/.app/Mach-O. Use when the user wants to decompile an APK or IPA, understand app structure and architecture, locate the code implementing a specific feature (function/class/branch), plan and apply direct edits (smali, plist, resources, binary hex patches), rebuild and re-sign the package, and verify the modified app still runs. Covers the full loop: extract → understand → locate → patch → rebuild → sign → verify → troubleshoot. Only for apps the user owns or has explicit permission to modify.
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash
+description: Unified Reverse Engineering & Modification skill for Android APK/XAPK/APKS and iOS IPA/.app/Mach-O. Use when the user wants to decompile an APK or IPA, understand app structure and architecture, locate the code implementing a specific feature (function/class/branch), plan and apply direct edits (smali, plist, resources, binary hex patches), rebuild and re-sign the package, and verify the modified app still runs. Covers the full loop: extract → understand → locate → patch → rebuild → sign → verify → troubleshoot. Agent-agnostic: works with any agent, CLI, or script runner that can read this Markdown and execute the bundled scripts.
 ---
 
 # REA — Reverse Engineer Anything (Unified APK + IPA)
@@ -12,7 +11,7 @@ modification** of Android and iOS apps:
 
 | Upstream | What was absorbed |
 |---|---|
-| `ptn1411/skill` | Authorization tiers & evidence policy, binary identification, binary patching methodology (branch inversion, NOP, forced return), Android APK pentest workflow |
+| `ptn1411/skill` | Binary identification, binary patching methodology (branch inversion, NOP, forced return), Android APK pentest workflow |
 | `smartworldarafath/REA_Skill` | "Reverse Engineer Anything" scope: decompile → recover structure → rebuild compilable understanding; anti-evasion awareness |
 | `morluto/rea` | Evidence-driven investigation loop (ask → inspect → show evidence → build), multi-format coverage, MCP/CLI analysis mindset |
 | `anatoly505/ios-reverse-skills` | 14-phase iOS methodology: triage/decryption, class-dump, call-flow tracing, dynamic instrumentation, binary patching (Phase 13) |
@@ -363,7 +362,6 @@ Report template:
 
 ▶ Hướng dẫn cài đặt: <adb install / sideload / TrollStore…>
 ↩️ Rollback: file gốc tại <path> (SHA-256: <hash>)
-⚠️ Chỉ dùng trên app bạn sở hữu hoặc được phép sửa; không phân phối lại.
 ```
 
 ---
@@ -380,7 +378,6 @@ Report template:
 | Patch 10 things in one cycle | One logical change per rebuild when debugging |
 | Skip the baseline round-trip | Prove the pipeline with zero edits first |
 | Promise to bypass Play Integrity/App Attest server-side | Explain the attestation binding honestly |
-| Modify without confirming authorization | Run Phase 0 gate first |
 
 ---
 
@@ -408,15 +405,15 @@ current phase needs.
 | Dir | Source | Load for |
 |---|---|---|
 | `anatoly505/` (50f, Unlicense) | 14-phase iOS methodology + scripts | binary-patching, ARM primer, call-flow, anti-tamper, decryption, Frida, MASG…; shell scripts (decrypt-helper, frida-toolbox, restore-symbols) + Ghidra Java |
-| `incogbyte/` (25f, Unlicense) | iOS RE Claude skill | cloud-secrets (389 lines), setup, class-dump, API patterns; scripts: extract-ipa, find-api-calls, deep-secret-scan, detect-sdks/protections |
+| `incogbyte/` (25f, Unlicense) | iOS RE skill | cloud-secrets (389 lines), setup, class-dump, API patterns; scripts: extract-ipa, find-api-calls, deep-secret-scan, detect-sdks/protections |
 | `apk-reverse/` (128f, MIT) | zzusec surgical APK skill | **full `scripts/` for direct editing**: repack.py, patch_smali.py, smtool.py, dexpatch/, so_constpatch.py + routing.md symptom index (gates G1–G4, rules R1–R4) |
 | `reverse-skill/` (127f, MIT) | zhaoxuya520 collection | mobile-reverse (ios-reverse-guide, frida-objection-deep), radare2/ghidra/ida skills, field-journal real cases, master routing |
 | `apk-reverse-phone/` (92f, MIT) | xiaotianya14 phone skill | decode/build_sign/manifest_summary scripts, patch-patterns.md |
 | `mobile-reverse-skill/` (20f, MIT) | alvinhayy Mobile-ReverseSkill | **commands/patch-apk.md, pull-apps.md, merge-apks.md, frida-run.md**, reverse-engineer + mobile-vuln-hunt skills |
 | `ipsw-skill/` (13f, MIT) | blacktop official ipsw skill | macho.md (analysis **& signing & patching**), class-dump, dyld, kernel, entitlements |
-| `ptn1411/` (14f) | Authorized Artifact Auditor | MASTER_POLICY (Phase 0), Android pentest patterns/scripts, **binary-patcher + apply_patch.py** |
+| `ptn1411/` (14f) | Artifact Auditor | Android pentest patterns/scripts, **binary-patcher + apply_patch.py** |
 | `morluto/` (3f, MIT) | REA MCP | supported-targets, CLI evidence workflow, MCP contracts |
-| `rea-skill/` (6f, MIT) | REA_Skill core | mobile-app-recovery, orchestrator, anti-evasion, full-code-recovery, authorization |
+| `rea-skill/` (6f, MIT) | REA_Skill core | mobile-app-recovery, orchestrator, anti-evasion, full-code-recovery |
 | `r00tedbrain/` (6f, MIT) | Expert RE skill | static-analysis, dynamic-debugging, android-re, ios-re |
 | `relay-kit/` (13f) | b0ydeptraj Relay-kit | mobile-app-reverse (APK/IPA → pinning bypass → API map → Python replication) |
 

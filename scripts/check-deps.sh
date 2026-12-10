@@ -44,22 +44,22 @@ if [[ $INSTALL -eq 1 && $MISSING_REQ -gt 0 ]]; then
         fi ;;
       apksigner|zipalign|aapt|aapt2)
         if [[ "$PKG_MGR" == apt ]]; then
-          sudo apt-get install -y android-sdk-build-tools 2>/dev/null \
-            || sudo apt-get install -y apksigner zipalign aapt 2>/dev/null \
+          apt-get install -y android-sdk-build-tools 2>/dev/null \
+            || apt-get install -y apksigner zipalign aapt 2>/dev/null \
             || echo "ANDROID_SDK_MANUAL: sdkmanager \"build-tools;35.0.0\""
         elif [[ "$PKG_MGR" == brew ]]; then
           brew install android-platform-tools 2>/dev/null \
             || echo "ANDROID_SDK_MANUAL: install Android Studio cmdline-tools"
         fi ;;
       adb)
-        [[ "$PKG_MGR" == apt ]] && sudo apt-get install -y adb \
+        [[ "$PKG_MGR" == apt ]] && apt-get install -y adb \
           || brew install android-platform-tools ;;
       apktool|jadx)
-        [[ "$PKG_MGR" == apt ]] && sudo apt-get install -y "$t" || brew install "$t" ;;
+        [[ "$PKG_MGR" == apt ]] && apt-get install -y "$t" || brew install "$t" ;;
       keytool)
-        [[ "$PKG_MGR" == apt ]] && sudo apt-get install -y default-jdk || brew install openjdk ;;
+        [[ "$PKG_MGR" == apt ]] && apt-get install -y default-jdk || brew install openjdk ;;
       unzip|zip|python3)
-        [[ "$PKG_MGR" == apt ]] && sudo apt-get install -y "$t" ;;
+        [[ "$PKG_MGR" == apt ]] && apt-get install -y "$t" ;;
     esac
   done
   echo "--- re-check ---"

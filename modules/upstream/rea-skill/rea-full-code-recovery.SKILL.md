@@ -10,7 +10,7 @@ Activate this skill automatically whenever the user expresses that they lost the
 - *"bro amr app er full codes gula ami harai felsi, so REA use kore amr ai app ta fully reverse engineering kore then full codes amake daw"*
 - *"I lost my source code, reverse engineer my app and recover all full A-Z codes"*
 - *"Reverse engineer this app and give me the complete compilable source project so I can build the next version"*
-- Any query referencing `$rea-full-code-recovery` or `$rea-personal-use-authorization` for source recovery.
+- Any query referencing `$rea-full-code-recovery` for source recovery.
 
 ---
 

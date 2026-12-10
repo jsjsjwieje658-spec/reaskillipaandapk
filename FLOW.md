@@ -6,9 +6,9 @@ lists: **do → expected output → if it fails (error → fix)**. Deep detail i
 one load away (routing in `modules/README.md`).
 
 ```
-A. GATE ─▶ B. TRIAGE ─▶ C. EXTRACT ─▶ D. UNDERSTAND ─▶ E. LOCATE
+A. TRIAGE ─▶ B. EXTRACT ─▶ C. UNDERSTAND ─▶ D. LOCATE ─▶ E. PATCH
                                                               │
-G. REPORT ◀── F. VERIFY ◀── G. REBUILD+SIGN ◀── H. PATCH ◀────┘
+H. REPORT ◀── G. VERIFY ◀── F. REBUILD+SIGN ◀────────────────┘
      ▲                                                        │
      └───────────── loop back on any failure ◀───────────────┘
 ```
@@ -190,7 +190,6 @@ Any failure → back to the matching step (table below), rebuild, re-verify
 ✔️ Verify   : sign OK · launch OK · feature OK · regression OK
 ▶ Cài đặt   : <adb install / Sideloadly / TrollStore…>
 ↩️ Rollback : <original path + hash>
-⚠️ Chỉ dùng trên app bạn sở hữu/được phép sửa; không phân phối lại.
 ```
 
 ---
@@ -200,7 +199,7 @@ Any failure → back to the matching step (table below), rebuild, re-verify
 ### APK A→Z (copy-paste skeleton)
 
 ```bash
-sha256sum app.apk > app.orig.sha256                 # A: gate + rollback
+sha256sum app.apk > app.orig.sha256                 # A: record hash + rollback
 aapt dump badging app.apk | head -5                  # B: package/version
 apktool d app.apk -o src -f && jadx -d jadx app.apk  # C: two views
 # C: baseline

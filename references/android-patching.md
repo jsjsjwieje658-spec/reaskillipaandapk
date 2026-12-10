@@ -113,7 +113,7 @@ register usage changes). Prefer `res/values/strings.xml` for UI text.
 Add `res/xml/network_security_config.xml` with a `trust-anchors` entry for
 `user` certs when you need HTTPS interception on Android 7+.
 
-### 4.7 Common detection bypasses (authorized lab only)
+### 4.7 Common detection bypasses (lab / research use)
 
 | Check | Locate via | Patch |
 |---|---|---|
