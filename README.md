@@ -200,13 +200,6 @@ IDENTITY="Apple Development: You (TEAMID)" PROFILE=your.mobileprovision \
 Sau đó gọi agent: *"Dùng skill rea phân tích app.apk này, tìm code chức
 năng premium, bật nó, dựng lại và kiểm tra app vẫn chạy"*.
 
-## 5. Ranh giới sử dụng
-
-Skill chỉ chạy khi bạn **sở hữu app hoặc có quyền sửa rõ ràng** (Phase 0
-bắt buộc; các skill nguồn cũng đều có cảnh báo này). Mục đích hợp lệ: app
-của bạn, lab (OWASP UnCrackable/CTF), engagement được ủy quyền, nghiên cứu
-học thuật trên bản sao không phân phối. Bypass DRM/attestation của app
-thương mại để phân phối nằm ngoài phạm vi.
 
 ### Ghi công
 - `ptn1411/skill`, `smartworldarafath/REA_Skill` (MIT), `morluto/rea` (MIT),
