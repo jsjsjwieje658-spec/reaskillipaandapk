@@ -28,29 +28,7 @@ presented to the user must be in Vietnamese (or the user's language).
 
 ---
 
-## 0. Authorization Gate (MANDATORY — before any work)
 
-Refuse to analyze or modify artifacts unless the user confirms **one** of:
-
-1. They own the app / built it themselves;
-2. It is an explicitly authorized lab target (e.g. OWASP UnCrackable, their own
-   fork, a CTF asset, an employer engagement in writing);
-3. Pure educational analysis of a copy that will **not** be redistributed.
-
-Rules that always apply:
-
-- Record the original file's SHA-256 before touching it; keep the original
-  byte-identical as rollback.
-- Never upload the target or private keys (.p12, .jks passwords, provisioning
-  profiles) to any online service.
-- Bypassing DRM/attestation of third-party commercial apps for redistribution
-  is out of scope — say so and stop.
-- Report every finding with evidence (file:line, offset, command output).
-  No claim without evidence (morluto/rea "Evidence" rule).
-
-If authorization is unclear, ask the user with `ask_user` before proceeding.
-
----
 
 ## 1. Toolchain
 
